@@ -8,7 +8,9 @@ const io = new Server(server);
 
 // socket.io
 io.on('connection', (socket) => {
-  console.log('A new user has connected', socket.id);
+  socket.on('chat message', (msg) => {
+    io.emit('chat message', msg);
+  });
 });
 
 app.use(express.json());
